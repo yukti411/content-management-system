@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Layout Manager</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  form {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    font-family: Arial, sans-serif;
+  }
+  label { display: block; margin-top: 12px; font-weight: bold; }
+  input, select, textarea { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+  button { margin-top: 16px; padding: 8px 16px; }
+</style>
+</head>
+<body>
+ 
+  <form action="updateLayout" method="post" id="layoutForm">
+    <h2>Update Home Page Section</h2>
+ 
+    <label>Section</label>
+    <select name="section" id="sectionSelect" required>
+      <option value="banner">banner</option>
+      <option value="about">about</option>
+      <option value="services">services</option>
+      <option value="footer">footer</option>
+    </select>
+ 
+    <label>Visible</label>
+    <select name="visible" id="visibleSelect">
+      <option value="true">Show</option>
+      <option value="false">Hide</option>
+    </select>
+ 
+    <label>Display Order</label>
+    <input type="number" name="order" id="orderInput" required>
+ 
+    <label>Background Color</label>
+    <input type="text" name="bgColor" id="bgColorInput" placeholder="#hex or color name">
+ 
+    <label>Content (HTML allowed)</label>
+    <textarea name="content" id="contentInput" rows="4"></textarea>
+ 
+    <label>Page Layout Direction</label>
+    <select name="direction" id="directionSelect">
+      <option value="vertical">Vertical </option>
+      <option value="horizontal">Horizontal </option>
+    </select>
+ 
+    <button type="submit">Update Layout</button>
+  </form>
+ 
+  <p style="text-align:center;">
+    <a href="index.html" target="_blank">View Home Page</a>
+  </p>
+ 
+  <script>
+   let allSections = [];
+
+function fillFormForSection(sectionName) {
+  const data = allSections.find(s => s.section === sectionName);
+  if (!data) return;
+
+  document.getElementById('visibleSelect').value = data.visible;
+  document.getElementById('orderInput').value = data.order;
+  document.getElementById('bgColorInput').value = data.bgColor;
+  document.getElementById('contentInput').value = data.content;
+  document.getElementById('directionSelect').value = data.direction || 'horizontal';
+}
+
+fetch('adminLayout')
+  .then(res => res.text())
+  .then(text => {
+    allSections = text.trim().split("\n").filter(Boolean).map(line => {
+      const [section, visible, order, bgColor, content, direction] = line.split("\t");
+      return {
+        section,
+        visible,
+        order,
+        bgColor,
+        content: content.replace(/\\n/g, "\n"),
+        direction
+      };
+    });
+    const sectionSelect = document.getElementById('sectionSelect');
+    fillFormForSection(sectionSelect.value);
+  })
+  .catch(err => console.error('Could not load current layout values:', err));
+
+document.getElementById('sectionSelect').addEventListener('change', (e) => {
+  fillFormForSection(e.target.value);
+});
+  </script>
+ 
+</body>
+</html>
+ 

@@ -1,0 +1,9 @@
+com\mycompany\cms\resources\JakartaEE11Resource.class
+pages\LayoutServlet.class
+pages\DBUtil.class
+com\mycompany\cms\JakartaRestConfiguration.class
+pages\Adminlayoutservlet.class
+pages\AuthFilter.class
+pages\LogoutServlet.class
+pages\UpdateLayoutServlet.class
+pages\LoginServlet.class
